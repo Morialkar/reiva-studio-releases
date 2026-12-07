@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reiva Studio : nos jeux</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#241050;color:#fff;font:500 20px/1.5 Fredoka,system-ui,sans-serif}
+.top{background:radial-gradient(circle at 15% 20%,#ffffff55 0 2px,transparent 3px) 0 0/90px 90px,linear-gradient(120deg,#ff6fbf 0%,#e3349f 22%,#b98cff 48%,#7536d6 72%,#2fcfc4 100%);padding:clamp(40px,7vw,90px) 16px;text-align:center}
+h1{font-size:clamp(40px,7vw,72px);font-weight:600;margin:0;text-shadow:0 4px 18px rgba(60,10,110,.5)}
+.top p{margin:.3em 0 0;font-size:22px}
+.wrap{max-width:1080px;margin:0 auto;padding:32px max(4vw,16px) 64px}
+h2{font-size:30px;font-weight:600;margin:0 0 16px;color:#d2b0ff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.game{display:grid;gap:12px;background:#3c1c78;border:1px solid #8a5ad6;border-radius:22px;padding:20px;text-decoration:none;color:#fff;transition:transform .2s}
+.game:hover,.game:focus-visible{transform:translateY(-3px);outline:3px solid #4fe6d6;outline-offset:3px}
+.game img{width:100%;height:auto}.game b{font-size:26px}.game span{color:#eadcff;font-size:18px}
+.soon{border-style:dashed;opacity:.7;place-content:center;text-align:center;min-height:200px}
+footer{color:#eadcff;font-size:16px;text-align:center;padding:0 16px 40px}
+@media(prefers-reduced-motion:reduce){.game{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Reiva Studio</h1><p>Des univers bienveillants, colorés et réconfortants.</p></header>
+<main class="wrap">
+  <h2>Nos jeux</h2>
+  <div class="games">
+    <a class="game" href="lumitrya/"><img src="lumitrya/logo.webp" width="1400" height="744" alt="Logo de Lumitrya"><b>Lumitrya</b><span>Jeu cozy de rangement en 3D. Versions de test pour Windows et Mac.</span></a>
+    <div class="game soon"><b>Bientôt</b><span>Nos prochains jeux arriveront ici.</span></div>
+  </div>
+</main>
+<footer>© 2026 Reiva Studio</footer>
+</body>
+</html>

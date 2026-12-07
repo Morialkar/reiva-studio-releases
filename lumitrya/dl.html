@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumitrya : téléchargement</title><meta name="robots" content="noindex, nofollow">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#241050;color:#fff;font:500 22px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#4fe6d6}</style>
+</head><body><p id="m">Préparation du téléchargement…</p>
+<script>
+{
+// Va chercher le fichier demandé dans la plus récente version de Lumitrya (étiquette lumitrya-…),
+// pour que les liens ne changent jamais d'une version à l'autre.
+const m=document.getElementById("m");
+const f=new URLSearchParams(location.search).get("f")||"";
+const fail=t=>{m.innerHTML=t+' <a href="https://github.com/Morialkar/reiva-studio-releases/releases">Voir toutes les versions</a>'};
+if(!/^(labo|caverne|serre)_(windows|mac)$/.test(f))fail("Lien de téléchargement invalide.");
+else fetch("https://api.github.com/repos/Morialkar/reiva-studio-releases/releases?per_page=100").then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+  const rel=list.filter(r=>r.tag_name.startsWith("lumitrya-")&&!r.draft).sort((a,b)=>new Date(b.published_at)-new Date(a.published_at))[0];
+  const asset=rel&&rel.assets.find(a=>a.name==="Lumitrya_"+f+".zip");
+  if(!asset){fail("Cette version n'est pas encore disponible.");return}
+  m.textContent="Le téléchargement commence…";location.replace(asset.browser_download_url);
+}).catch(()=>fail("Impossible de joindre GitHub pour l'instant. Réessaie dans un moment."));
+}
+</script></body></html>

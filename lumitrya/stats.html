@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumitrya : téléchargements</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#241050;--card:#3c1c78;--line:#8a5ad6;--ink:#fff;--mute:#eadcff;--lil:#d2b0ff;--acc:#ff7cc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.5 Fredoka,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:32px max(4vw,16px) 64px}
+h1{font-size:clamp(30px,4.5vw,44px);margin:0 0 6px;font-weight:600}
+p{color:var(--mute);margin:.3em 0 1em}
+.total{font-size:clamp(44px,8vw,72px);font-weight:600;color:var(--acc);line-height:1}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;margin:18px 0}
+th,td{padding:12px 14px;border-top:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--lil);font-weight:600;border-top:0}
+tr.sum td{font-weight:600;color:var(--acc)}
+details{background:var(--card);border-radius:16px;padding:12px 16px}summary{cursor:pointer;color:var(--lil)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Téléchargements des versions de test</h1>
+<p id="info">Chargement des chiffres de GitHub…</p>
+<div class="total" id="total"></div><p>téléchargements en tout</p>
+<table><thead><tr><th>Pièce</th><th>Windows</th><th>Mac</th><th>Total</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Par version publiée</summary><div id="rel"></div></details>
+</div>
+<script>
+{
+const ROOMS=[["labo","Le laboratoire"],["caverne","La caverne"],["serre","La serre"]];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("https://api.github.com/repos/Morialkar/reiva-studio-releases/releases?per_page=100").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{const rels=list.filter(r=>r.tag_name.startsWith("lumitrya-"));
+  const c={};let all=0;
+  for(const r of rels)for(const a of r.assets){c[a.name]=(c[a.name]||0)+a.download_count;all+=a.download_count}
+  const n=(k,os)=>c[`Lumitrya_${k}_${os}.zip`]||0;let w=0,m=0;
+  document.getElementById("rows").innerHTML=ROOMS.map(([k,l])=>{const a=n(k,"windows"),b=n(k,"mac");w+=a;m+=b;return `<tr><td>${l}</td><td>${a}</td><td>${b}</td><td>${a+b}</td></tr>`}).join("")+`<tr class="sum"><td>Total</td><td>${w}</td><td>${m}</td><td>${w+m}</td></tr>`;
+  document.getElementById("total").textContent=all;
+  document.getElementById("info").textContent=rels.length?`${rels.length} version(s) publiée(s). Chiffres en direct de GitHub ; chaque téléchargement compte, même deux fois par la même personne.`:"Aucune version publiée pour l'instant.";
+  document.getElementById("rel").innerHTML=rels.map(r=>`<p><b>${esc(r.name||r.tag_name)}</b> (${esc(new Date(r.published_at).toLocaleDateString("fr-CA"))}) : ${r.assets.map(a=>esc(a.name.replace(/^Lumitrya_|\.zip$/g,""))+" "+a.download_count).join(" · ")||"aucun fichier"}</p>`).join("")||"<p>—</p>";
+}).catch(e=>{document.getElementById("info").textContent="Impossible de lire les chiffres de GitHub pour l'instant ("+e.message+"). Le dépôt doit être public."});
+}
+</script>
+</body></html>
