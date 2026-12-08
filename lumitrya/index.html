@@ -38,6 +38,16 @@ main{padding:28px 0 64px}
 .help ol{margin:.3em 0 .8em;padding-left:1.3em}
 .form{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:18px 20px}
 .form .btn{padding:0 22px}
+.signup{background:var(--card);border:2px solid var(--tq);border-radius:20px;padding:20px;margin-bottom:28px}
+.signup h2{font-size:26px;color:var(--tq);margin-bottom:6px}
+.signup p{margin:.3em 0;color:var(--mute);font-size:18px}
+.signup form{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.signup input{flex:1 1 260px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 16px}
+.signup input:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.signup button{border:0;cursor:pointer;padding:0 24px;font-family:inherit}
+.signup button:disabled{opacity:.6;cursor:wait}
+#signup-msg{min-height:1.5em;font-weight:600}
+#signup-msg.ok{color:var(--tq)}#signup-msg.err{color:#ffb3e1}
 footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px}
 </style>
 </head>
@@ -45,11 +55,22 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
 <header class="top"><img class="logo" src="logo.webp" width="1400" height="744" alt="Lumitrya : logo du jeu, une petite créature blanche couchée sur le titre"></header>
 <section class="hero"><div class="wrap">
   <h1>Versions de test</h1>
-  <p>Un jeu par pièce. Joue-les dans l'ordre, et remplis ton carnet de bord sur la page des testeurs après chaque session.</p>
+  <p>Un jeu par pièce. Joue-les dans l'ordre. Après chaque session, le jeu te demande un petit rapport : c'est là que tu nous racontes ce que tu as fait et les bogues trouvés.</p>
 </div></section>
 <main class="wrap">
   <div class="note wip"><b>À savoir avant de jouer</b><p>Le jeu n'est pas encore terminé : on n'a pas encore toutes les ressources pour le finir. Mais à part le graphisme, presque tout est fait. C'est pourquoi c'est très important de nous signaler chaque bogue que tu trouves, même petit.</p></div>
   <div class="note nda"><b>Confidentialité : le jeu est secret</b><p>Lumitrya n'est pas encore sorti. Ne partage pas le jeu, les fichiers ou ce lien, ne parle pas de son contenu et ne publie pas de captures ou de vidéos tant que Reiva Studio n'a pas sorti le jeu.</p></div>
+
+  <section class="signup" id="inscription">
+    <h2>Avant de jouer : reçois ton code testeur</h2>
+    <p>Le jeu te demande un code testeur au premier lancement. Entre ton courriel : on t'envoie ton code tout de suite. Ton courriel sert seulement à te relier à tes rapports de test.</p>
+    <form id="signup-form">
+      <label for="signup-email" class="sr" style="position:absolute;left:-9999px">Ton courriel</label>
+      <input id="signup-email" type="email" required autocomplete="email" placeholder="ton.courriel@exemple.com">
+      <button class="btn" type="submit">Recevoir mon code</button>
+    </form>
+    <p id="signup-msg" role="status" aria-live="polite"></p>
+  </section>
 
   <div class="rooms" id="rooms"></div>
 
@@ -61,10 +82,24 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
     <ol><li>Télécharge le fichier Mac de la pièce et double-clique dessus pour l'ouvrir.</li><li>Glisse <b>Lumitrya</b> dans ton dossier Applications.</li><li>La première fois : clic droit (ou Contrôle + clic) sur Lumitrya, puis « Ouvrir », puis « Ouvrir » encore. Si le Mac refuse, va dans Réglages Système, Confidentialité et sécurité, et clique sur « Ouvrir quand même ».</li></ol>
   </div>
 
-  <div class="form"><span>Après chaque session, remplis ton carnet de bord.</span><a class="btn" href="https://claude.ai/artifact/FiFWvcn9jyCQq6ULG4koVb">Page des testeurs</a></div>
 </main>
 <footer><a href="../">Reiva Studio</a> · © 2026 Reiva Studio · Lumitrya, là où chaque objet trouve sa place.</footer>
 <script>
+const RELAY="https://lumitrya-relais.reiva.workers.dev";
+const form=document.getElementById("signup-form"),msg=document.getElementById("signup-msg");
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=form.querySelector("button"),email=document.getElementById("signup-email").value.trim();
+  button.disabled=true;msg.className="";msg.textContent="Envoi…";
+  const say=(t,ok)=>{msg.className=ok?"ok":"err";msg.textContent=t;button.disabled=false};
+  try{
+    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
+    if(r.ok)say("C'est parti ! Regarde tes courriels (et les indésirables) : ton code arrive dans une minute.",true);
+    else if(r.status===400)say("Ce courriel n'a pas l'air bon. Vérifie-le.");
+    else if(r.status===429)say("Trop d'envois aujourd'hui pour ce courriel. Réessaie demain, ou regarde le courriel déjà reçu.");
+    else say("Oups, l'envoi n'a pas marché. Réessaie dans un moment.");
+  }catch{say("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.")}
+});
 const BASE="dl.html?f=";
 const ROOMS=[["labo","Le laboratoire","Le début de l'aventure : range le labo du maître avec Lumira."],["caverne","La caverne scintillante","Cristaux, gemmes et créatures des profondeurs."],["serre","La serre enchantée","Plantes magiques, insectes et œufs à remettre en place."]];
 document.getElementById("rooms").innerHTML=ROOMS.map(([k,n,d],i)=>`<article class="room"><h2><span class="n">${i+1}</span>${n}</h2><p>${d}</p><a class="btn" href="${BASE}${k}_windows">Windows</a><a class="btn mac" href="${BASE}${k}_mac">Mac</a></article>`).join("");
