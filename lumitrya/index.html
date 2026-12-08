@@ -71,27 +71,8 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
   <div class="note nda"><b>Confidentialité : le jeu est secret</b><p>Lumitrya n'est pas encore sorti. Ne partage pas le jeu, les fichiers ou ce lien, ne parle pas de son contenu et ne publie pas de captures ou de vidéos tant que Reiva Studio n'a pas sorti le jeu.</p></div>
 
   <section class="signup" id="inscription">
-    <h2>Deviens testeur</h2>
-    <p>Pour jouer, il faut un code testeur. Fais ta demande ici : on la lit et, si elle est acceptée, ton code arrive par courriel. Tes réponses servent seulement à choisir les testeurs et à te relier à tes rapports de test. Déjà testeur ? Refais une demande avec le même courriel : on te renvoie ton code.</p>
-    <form id="signup-form">
-      <label class="field"><span>Ton nom</span><input id="signup-name" type="text" required maxlength="80" autocomplete="name" placeholder="Prénom et nom, ou ton pseudo"></label>
-      <label class="field"><span>Ton courriel</span><input id="signup-email" type="email" required autocomplete="email" placeholder="ton.courriel@exemple.com"></label>
-      <label class="field small"><span>Ton âge</span><select id="signup-age" required><option value="" disabled selected>Choisis</option><option>Moins de 14 ans</option><option>14 à 17 ans</option><option>18 à 24 ans</option><option>25 à 34 ans</option><option>35 à 44 ans</option><option>45 ans et plus</option></select></label>
-      <label class="field small"><span>Ton ordinateur</span><select id="signup-computer" required><option value="" disabled selected>Choisis</option><option>Windows</option><option>Mac</option></select></label>
-      <p class="hint" id="signup-young" hidden>Moins de 14 ans : fais ta demande avec un parent, qui doit être d'accord.</p>
-      <label class="field wide"><span>Pourquoi veux-tu tester Lumitrya ?</span><textarea id="signup-word" required minlength="10" maxlength="1000" rows="3" placeholder="Une petite phrase suffit."></textarea></label>
-      <div class="promise">
-        <b>Si ta demande est acceptée, tu t'engages à :</b>
-        <ul>
-          <li>remplir le petit rapport que le jeu te demande à chaque session (ce que tu as fait, les bogues vus, ce que tu as aimé) ;</li>
-          <li>garder le jeu secret : ne pas partager le jeu, les fichiers ou ce lien, et ne rien publier (captures, vidéos) avant sa sortie ;</li>
-          <li>accepter que le jeu envoie à Reiva Studio un journal de tes sessions pour nous aider à corriger les bogues.</li>
-        </ul>
-        <label class="check"><input id="signup-promise" type="checkbox" required> J'ai lu et je suis d'accord.</label>
-      </div>
-      <button class="btn" type="submit">Envoyer ma demande</button>
-    </form>
-    <p id="signup-msg" role="status" aria-live="polite"></p>
+    <h2>Pas encore testeur ?</h2>
+    <p>Pour jouer, il faut un code testeur. <a href="testeur/">Fais ta demande ici</a> : si elle est acceptée, ton code arrive par courriel.</p>
   </section>
 
   <div class="rooms" id="rooms"></div>
@@ -107,28 +88,6 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
 </main>
 <footer><a href="../">Reiva Studio</a> · © 2026 Reiva Studio · Lumitrya, là où chaque objet trouve sa place.</footer>
 <script>
-const RELAY="https://lumitrya-relais.reiva.workers.dev";
-const form=document.getElementById("signup-form"),msg=document.getElementById("signup-msg");
-document.getElementById("signup-age").addEventListener("change",e=>{document.getElementById("signup-young").hidden=e.target.value!=="Moins de 14 ans"});
-form.addEventListener("submit",async e=>{
-  e.preventDefault();
-  const button=form.querySelector("button"),email=document.getElementById("signup-email").value.trim();
-  const ordinateur=document.getElementById("signup-computer").value,mot=document.getElementById("signup-word").value.trim();
-  const nom=document.getElementById("signup-name").value.trim(),age=document.getElementById("signup-age").value;
-  const engagement=document.getElementById("signup-promise").checked;
-  button.disabled=true;msg.className="";msg.textContent="Envoi…";
-  const say=(t,ok)=>{msg.className=ok?"ok":"err";msg.textContent=t;button.disabled=false};
-  try{
-    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,nom,age,ordinateur,mot,engagement})});
-    const data=r.ok?await r.json():{};
-    if(data.statut==="code_renvoye")say("Tu es déjà testeur ! On vient de te renvoyer ton code : regarde tes courriels (et les indésirables).",true);
-    else if(data.statut==="en_attente")say("Ta demande est déjà reçue. On te répond par courriel bientôt !",true);
-    else if(r.ok)say("Demande reçue, merci ! Si elle est acceptée, ton code arrive par courriel (pense à regarder les indésirables).",true);
-    else if(r.status===400)say("Il manque quelque chose, ou le courriel n'a pas l'air bon. Vérifie le formulaire.");
-    else if(r.status===429)say("Trop d'envois aujourd'hui pour ce courriel. Réessaie demain, ou regarde le courriel déjà reçu.");
-    else say("Oups, l'envoi n'a pas marché. Réessaie dans un moment.");
-  }catch{say("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.")}
-});
 const BASE="dl.html?f=";
 const ROOMS=[["labo","Le laboratoire","Le début de l'aventure : range le labo du maître avec Lumira."],["caverne","La caverne scintillante","Cristaux, gemmes et créatures des profondeurs."],["serre","La serre enchantée","Plantes magiques, insectes et œufs à remettre en place."]];
 document.getElementById("rooms").innerHTML=ROOMS.map(([k,n,d],i)=>`<article class="room"><h2><span class="n">${i+1}</span>${n}</h2><p>${d}</p><a class="btn" href="${BASE}${k}_windows">Windows</a><a class="btn mac" href="${BASE}${k}_mac">Mac</a></article>`).join("");
