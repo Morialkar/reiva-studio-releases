@@ -1,20 +1,20 @@
 {
-  "latest": 202612081519,
+  "latest": 202612081834,
   "minimum": 0,
-  "tag": "lumitrya-test-20261208-1519-f6c1d1f",
+  "tag": "lumitrya-test-20261208-1834-8a4fdfe",
   "page": "https://morialkar.github.io/reiva-studio-releases/lumitrya/",
   "files": {
     "labo": {
-      "windows": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1519-f6c1d1f/Lumitrya_labo_windows.zip",
-      "mac": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1519-f6c1d1f/Lumitrya_labo_mac.zip"
+      "windows": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1834-8a4fdfe/Lumitrya_labo_windows.zip",
+      "mac": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1834-8a4fdfe/Lumitrya_labo_mac.zip"
     },
     "caverne": {
-      "windows": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1519-f6c1d1f/Lumitrya_caverne_windows.zip",
-      "mac": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1519-f6c1d1f/Lumitrya_caverne_mac.zip"
+      "windows": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1834-8a4fdfe/Lumitrya_caverne_windows.zip",
+      "mac": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1834-8a4fdfe/Lumitrya_caverne_mac.zip"
     },
     "serre": {
-      "windows": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1519-f6c1d1f/Lumitrya_serre_windows.zip",
-      "mac": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1519-f6c1d1f/Lumitrya_serre_mac.zip"
+      "windows": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1834-8a4fdfe/Lumitrya_serre_windows.zip",
+      "mac": "https://github.com/Morialkar/reiva-studio-releases/releases/download/lumitrya-test-20261208-1834-8a4fdfe/Lumitrya_serre_mac.zip"
     }
   }
 }
