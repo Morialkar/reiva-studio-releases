@@ -42,8 +42,10 @@ main{padding:28px 0 64px}
 .signup h2{font-size:26px;color:var(--tq);margin-bottom:6px}
 .signup p{margin:.3em 0;color:var(--mute);font-size:18px}
 .signup form{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.signup input{flex:1 1 260px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 16px}
-.signup input:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.signup input,.signup select,.signup textarea{flex:1 1 260px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 16px}
+.signup select{flex:0 1 220px}
+.signup textarea{flex:1 1 100%;padding:12px 16px;resize:vertical}
+.signup input:focus-visible,.signup select:focus-visible,.signup textarea:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
 .signup button{border:0;cursor:pointer;padding:0 24px;font-family:inherit}
 .signup button:disabled{opacity:.6;cursor:wait}
 #signup-msg{min-height:1.5em;font-weight:600}
@@ -62,12 +64,16 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
   <div class="note nda"><b>Confidentialité : le jeu est secret</b><p>Lumitrya n'est pas encore sorti. Ne partage pas le jeu, les fichiers ou ce lien, ne parle pas de son contenu et ne publie pas de captures ou de vidéos tant que Reiva Studio n'a pas sorti le jeu.</p></div>
 
   <section class="signup" id="inscription">
-    <h2>Avant de jouer : reçois ton code testeur</h2>
-    <p>Le jeu te demande un code testeur au premier lancement. Entre ton courriel : on t'envoie ton code tout de suite. Ton courriel sert seulement à te relier à tes rapports de test.</p>
+    <h2>Deviens testeur</h2>
+    <p>Pour jouer, il faut un code testeur. Fais ta demande ici : on la lit et, si elle est acceptée, ton code arrive par courriel. Ton courriel sert seulement à te relier à tes rapports de test. Déjà testeur ? Refais une demande avec le même courriel : on te renvoie ton code.</p>
     <form id="signup-form">
       <label for="signup-email" class="sr" style="position:absolute;left:-9999px">Ton courriel</label>
       <input id="signup-email" type="email" required autocomplete="email" placeholder="ton.courriel@exemple.com">
-      <button class="btn" type="submit">Recevoir mon code</button>
+      <label for="signup-computer" class="sr" style="position:absolute;left:-9999px">Ton ordinateur</label>
+      <select id="signup-computer" required><option value="" disabled selected>Ton ordinateur</option><option>Windows</option><option>Mac</option></select>
+      <label for="signup-word" class="sr" style="position:absolute;left:-9999px">Un petit mot</label>
+      <textarea id="signup-word" maxlength="1000" rows="3" placeholder="Un petit mot pour nous (facultatif) : pourquoi veux-tu tester Lumitrya ?"></textarea>
+      <button class="btn" type="submit">Envoyer ma demande</button>
     </form>
     <p id="signup-msg" role="status" aria-live="polite"></p>
   </section>
@@ -90,11 +96,15 @@ const form=document.getElementById("signup-form"),msg=document.getElementById("s
 form.addEventListener("submit",async e=>{
   e.preventDefault();
   const button=form.querySelector("button"),email=document.getElementById("signup-email").value.trim();
+  const ordinateur=document.getElementById("signup-computer").value,mot=document.getElementById("signup-word").value.trim();
   button.disabled=true;msg.className="";msg.textContent="Envoi…";
   const say=(t,ok)=>{msg.className=ok?"ok":"err";msg.textContent=t;button.disabled=false};
   try{
-    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
-    if(r.ok)say("C'est parti ! Regarde tes courriels (et les indésirables) : ton code arrive dans une minute.",true);
+    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,ordinateur,mot})});
+    const data=r.ok?await r.json():{};
+    if(data.statut==="code_renvoye")say("Tu es déjà testeur ! On vient de te renvoyer ton code : regarde tes courriels (et les indésirables).",true);
+    else if(data.statut==="en_attente")say("Ta demande est déjà reçue. On te répond par courriel bientôt !",true);
+    else if(r.ok)say("Demande reçue, merci ! Si elle est acceptée, ton code arrive par courriel (pense à regarder les indésirables).",true);
     else if(r.status===400)say("Ce courriel n'a pas l'air bon. Vérifie-le.");
     else if(r.status===429)say("Trop d'envois aujourd'hui pour ce courriel. Réessaie demain, ou regarde le courriel déjà reçu.");
     else say("Oups, l'envoi n'a pas marché. Réessaie dans un moment.");
