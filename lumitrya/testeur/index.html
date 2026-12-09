@@ -57,6 +57,9 @@ main{padding:28px 0 64px}
 .signup button:disabled{opacity:.6;cursor:wait}
 #signup-msg{min-height:1.5em;font-weight:600}
 #signup-msg.ok{color:var(--tq)}#signup-msg.err{color:#ffb3e1}
+.signup .reseaux{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin:0}
+.signup .reseaux legend{font-weight:700;padding:0 6px;color:var(--ink)}.signup .reseaux legend span{color:var(--mute);font-weight:500;font-size:16px}
+.signup .reseaux p{flex:1 1 100%;margin:0}
 footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px}
 </style>
 </head>
@@ -77,6 +80,15 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
       <label class="field small"><span>Ton ordinateur</span><select id="signup-computer" required><option value="" disabled selected>Choisis</option><option>Windows</option><option>Mac</option></select></label>
       <p class="hint" id="signup-young" hidden>Moins de 14 ans : fais ta demande avec un parent, qui doit être d'accord.</p>
       <label class="field wide"><span>Pourquoi veux-tu tester Lumitrya ?</span><textarea id="signup-word" required minlength="10" maxlength="1000" rows="3" placeholder="Une petite phrase suffit."></textarea></label>
+      <fieldset class="reseaux">
+        <legend>Tu nous connais d'où ? <span>(facultatif)</span></legend>
+        <p>Si tu nous suis quelque part, écris ton nom d'utilisateur : ça nous aide à savoir qui tu es.</p>
+        <label class="field small"><span>Discord</span><input data-reseau="Discord" type="text" maxlength="80" placeholder="ton pseudo"></label>
+        <label class="field small"><span>Instagram</span><input data-reseau="Instagram" type="text" maxlength="80" placeholder="@toncompte"></label>
+        <label class="field small"><span>TikTok</span><input data-reseau="TikTok" type="text" maxlength="80" placeholder="@toncompte"></label>
+        <label class="field small"><span>Twitch</span><input data-reseau="Twitch" type="text" maxlength="80" placeholder="ton pseudo"></label>
+        <label class="field wide"><span>Ailleurs</span><input data-reseau="Ailleurs" type="text" maxlength="80" placeholder="Où, et ton nom là-bas (ex. : YouTube, @toncompte)"></label>
+      </fieldset>
       <div class="promise">
         <b>Si ta demande est acceptée, tu t'engages à :</b>
         <ul>
@@ -102,10 +114,11 @@ form.addEventListener("submit",async e=>{
   const ordinateur=document.getElementById("signup-computer").value,mot=document.getElementById("signup-word").value.trim();
   const nom=document.getElementById("signup-name").value.trim(),age=document.getElementById("signup-age").value;
   const engagement=document.getElementById("signup-promise").checked;
+  const reseaux={};document.querySelectorAll("[data-reseau]").forEach(f=>{const v=f.value.trim();if(v)reseaux[f.dataset.reseau]=v});
   button.disabled=true;msg.className="";msg.textContent="Envoi…";
   const say=(t,ok)=>{msg.className=ok?"ok":"err";msg.textContent=t;button.disabled=false};
   try{
-    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,nom,age,ordinateur,mot,engagement})});
+    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,nom,age,ordinateur,mot,engagement,reseaux})});
     const data=r.ok?await r.json():{};
     if(data.statut==="code_renvoye")say("Tu es déjà testeur ! On vient de te renvoyer ton code : regarde tes courriels (et les indésirables).",true);
     else if(data.statut==="en_attente")say("Ta demande est déjà reçue. On te répond par courriel bientôt !",true);
