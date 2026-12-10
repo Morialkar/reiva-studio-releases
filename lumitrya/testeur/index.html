@@ -60,51 +60,79 @@ main{padding:28px 0 64px}
 .signup .reseaux{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin:0}
 .signup .reseaux legend{font-weight:700;padding:0 6px;color:var(--ink)}.signup .reseaux legend span{color:var(--mute);font-weight:500;font-size:16px}
 .signup .reseaux p{flex:1 1 100%;margin:0}
+.lang{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+.lang button{border:0;border-radius:12px;padding:8px 14px;font:600 17px Fredoka,system-ui,sans-serif;color:#fff;cursor:pointer;background:#3c1c78cc}
+.lang button[aria-pressed=true]{background:linear-gradient(90deg,#ff4fae,#2fb8c4)}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.top{position:relative}
+html.en .fr,html:not(.en) .en{display:none!important}
 footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px}
 </style>
 </head>
-<body>
-<header class="top"><img class="logo" src="../logo.webp" width="1400" height="744" alt="Lumitrya : logo du jeu, une petite créature blanche couchée sur le titre"></header>
+<body data-title-en="Lumitrya: become a tester">
+<header class="top"><div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr">Français</button><button type="button" data-set-lang="en">English</button></div><img class="logo" src="../logo.webp" width="1400" height="744" alt="Lumitrya : logo du jeu, une petite créature blanche couchée sur le titre" data-en-alt="Lumitrya: game logo, a small white creature lying on the title"></header>
 <section class="hero"><div class="wrap">
-  <h1>Deviens testeur de Lumitrya</h1>
-  <p>Lumitrya est un jeu cozy où chaque objet trouve sa place. Avant sa sortie, on cherche des testeurs pour jouer aux versions de test et nous dire ce qui marche, ce qui bogue et ce qu'ils aiment.</p>
+  <h1><span class="fr">Deviens testeur de Lumitrya</span><span class="en">Become a Lumitrya tester</span></h1>
+  <p class="fr">Lumitrya est un jeu cozy où chaque objet trouve sa place. Avant sa sortie, on cherche des testeurs pour jouer aux versions de test et nous dire ce qui marche, ce qui bogue et ce qu'ils aiment.</p>
+  <p class="en">Lumitrya is a cozy game where every item finds its place. Before its release, we're looking for testers to play the test versions and tell us what works, what's buggy and what they like.</p>
 </div></section>
 <main class="wrap">
   <section class="signup" id="inscription">
-    <h2>Ta demande</h2>
-    <p>On lit chaque demande. Si elle est acceptée, tu reçois par courriel ton code testeur et le lien pour télécharger le jeu. Tes réponses servent seulement à choisir les testeurs et à te relier à tes rapports de test. Déjà testeur ? Refais une demande avec le même courriel : on te renvoie ton code.</p>
+    <h2><span class="fr">Ta demande</span><span class="en">Your request</span></h2>
+    <p class="fr">On lit chaque demande. Si elle est acceptée, tu reçois par courriel ton code testeur et le lien pour télécharger le jeu. Tes réponses servent seulement à choisir les testeurs et à te relier à tes rapports de test. Déjà testeur ? Refais une demande avec le même courriel : on te renvoie ton code.</p>
+    <p class="en">We read every request. If yours is accepted, you'll get your tester code and the download link by email. Your answers are only used to choose testers and to link you to your test reports. Already a tester? Send a request again with the same email: we'll resend your code.</p>
     <form id="signup-form">
-      <label class="field"><span>Ton nom</span><input id="signup-name" type="text" required maxlength="80" autocomplete="name" placeholder="Prénom et nom, ou ton pseudo"></label>
-      <label class="field"><span>Ton courriel</span><input id="signup-email" type="email" required autocomplete="email" placeholder="ton.courriel@exemple.com"></label>
-      <label class="field small"><span>Ton âge</span><select id="signup-age" required><option value="" disabled selected>Choisis</option><option>Moins de 14 ans</option><option>14 à 17 ans</option><option>18 à 24 ans</option><option>25 à 34 ans</option><option>35 à 44 ans</option><option>45 ans et plus</option></select></label>
-      <label class="field small"><span>Ton ordinateur</span><select id="signup-computer" required><option value="" disabled selected>Choisis</option><option>Windows</option><option>Mac</option></select></label>
-      <p class="hint" id="signup-young" hidden>Moins de 14 ans : fais ta demande avec un parent, qui doit être d'accord.</p>
-      <label class="field wide"><span>Pourquoi veux-tu tester Lumitrya ?</span><textarea id="signup-word" required minlength="10" maxlength="1000" rows="3" placeholder="Une petite phrase suffit."></textarea></label>
+      <label class="field"><span><span class="fr">Ton nom</span><span class="en">Your name</span></span><input id="signup-name" type="text" required maxlength="80" autocomplete="name" placeholder="Prénom et nom, ou ton pseudo" data-en-placeholder="First and last name, or your username"></label>
+      <label class="field"><span><span class="fr">Ton courriel</span><span class="en">Your email</span></span><input id="signup-email" type="email" required autocomplete="email" placeholder="ton.courriel@exemple.com" data-en-placeholder="your.email@example.com"></label>
+      <label class="field small"><span><span class="fr">Ton âge</span><span class="en">Your age</span></span><select id="signup-age" required><option value="" disabled selected data-en="Choose">Choisis</option><option value="Moins de 14 ans" data-en="Under 14">Moins de 14 ans</option><option value="14 à 17 ans" data-en="14 to 17">14 à 17 ans</option><option value="18 à 24 ans" data-en="18 to 24">18 à 24 ans</option><option value="25 à 34 ans" data-en="25 to 34">25 à 34 ans</option><option value="35 à 44 ans" data-en="35 to 44">35 à 44 ans</option><option value="45 ans et plus" data-en="45 and over">45 ans et plus</option></select></label>
+      <label class="field small"><span><span class="fr">Ton ordinateur</span><span class="en">Your computer</span></span><select id="signup-computer" required><option value="" disabled selected data-en="Choose">Choisis</option><option>Windows</option><option>Mac</option></select></label>
+      <p class="hint" id="signup-young" hidden><span class="fr">Moins de 14 ans : fais ta demande avec un parent, qui doit être d'accord.</span><span class="en">Under 14: apply with a parent, who must agree.</span></p>
+      <label class="field wide"><span><span class="fr">Pourquoi veux-tu tester Lumitrya ?</span><span class="en">Why do you want to test Lumitrya?</span></span><textarea id="signup-word" required minlength="10" maxlength="1000" rows="3" placeholder="Une petite phrase suffit." data-en-placeholder="A short sentence is enough."></textarea></label>
       <fieldset class="reseaux">
-        <legend>Tu nous connais d'où ? <span>(facultatif)</span></legend>
-        <p>Si tu nous suis quelque part, écris ton nom d'utilisateur : ça nous aide à savoir qui tu es.</p>
-        <label class="field small"><span>Discord</span><input data-reseau="Discord" type="text" maxlength="80" placeholder="ton pseudo"></label>
-        <label class="field small"><span>Instagram</span><input data-reseau="Instagram" type="text" maxlength="80" placeholder="@toncompte"></label>
-        <label class="field small"><span>TikTok</span><input data-reseau="TikTok" type="text" maxlength="80" placeholder="@toncompte"></label>
-        <label class="field small"><span>Twitch</span><input data-reseau="Twitch" type="text" maxlength="80" placeholder="ton pseudo"></label>
-        <label class="field wide"><span>Ailleurs</span><input data-reseau="Ailleurs" type="text" maxlength="80" placeholder="Où, et ton nom là-bas (ex. : YouTube, @toncompte)"></label>
+        <legend><span class="fr">Tu nous connais d'où ?</span><span class="en">Where do you know us from?</span> <span><span class="fr">(facultatif)</span><span class="en">(optional)</span></span></legend>
+        <p><span class="fr">Si tu nous suis quelque part, écris ton nom d'utilisateur : ça nous aide à savoir qui tu es.</span><span class="en">If you follow us somewhere, write your username: it helps us know who you are.</span></p>
+        <label class="field small"><span>Discord</span><input data-reseau="Discord" type="text" maxlength="80" placeholder="ton pseudo" data-en-placeholder="your username"></label>
+        <label class="field small"><span>Instagram</span><input data-reseau="Instagram" type="text" maxlength="80" placeholder="@toncompte" data-en-placeholder="@youraccount"></label>
+        <label class="field small"><span>TikTok</span><input data-reseau="TikTok" type="text" maxlength="80" placeholder="@toncompte" data-en-placeholder="@youraccount"></label>
+        <label class="field small"><span>Twitch</span><input data-reseau="Twitch" type="text" maxlength="80" placeholder="ton pseudo" data-en-placeholder="your username"></label>
+        <label class="field wide"><span><span class="fr">Ailleurs</span><span class="en">Elsewhere</span></span><input data-reseau="Ailleurs" type="text" maxlength="80" placeholder="Où, et ton nom là-bas (ex. : YouTube, @toncompte)" data-en-placeholder="Where, and your name there (e.g. YouTube, @youraccount)"></label>
       </fieldset>
       <div class="promise">
-        <b>Si ta demande est acceptée, tu t'engages à :</b>
-        <ul>
+        <b><span class="fr">Si ta demande est acceptée, tu t'engages à :</span><span class="en">If your request is accepted, you agree to:</span></b>
+        <ul class="fr">
           <li>remplir le petit rapport que le jeu te demande à chaque session (ce que tu as fait, les bogues vus, ce que tu as aimé) ;</li>
           <li>garder le jeu secret : ne pas partager le jeu, les fichiers ou le lien de téléchargement, et ne rien publier (captures, vidéos) avant sa sortie ;</li>
           <li>accepter que le jeu envoie à Reiva Studio un journal de tes sessions pour nous aider à corriger les bogues.</li>
         </ul>
-        <label class="check"><input id="signup-promise" type="checkbox" required> J'ai lu et je suis d'accord.</label>
+        <ul class="en">
+          <li>fill in the short report the game asks for after each session (what you did, the bugs you saw, what you liked);</li>
+          <li>keep the game secret: don't share the game, the files or the download link, and don't post anything (screenshots, videos) before its release;</li>
+          <li>accept that the game sends Reiva Studio a log of your sessions to help us fix bugs.</li>
+        </ul>
+        <label class="check"><input id="signup-promise" type="checkbox" required> <span class="fr">J'ai lu et je suis d'accord.</span><span class="en">I have read this and I agree.</span></label>
       </div>
-      <button class="btn" type="submit">Envoyer ma demande</button>
+      <button class="btn" type="submit"><span class="fr">Envoyer ma demande</span><span class="en">Send my request</span></button>
     </form>
     <p id="signup-msg" role="status" aria-live="polite"></p>
   </section>
 </main>
-<footer><a href="../../">Reiva Studio</a> · © 2026 Reiva Studio · Lumitrya, là où chaque objet trouve sa place.</footer>
+<footer><a href="../../">Reiva Studio</a> · © 2026 Reiva Studio · <span class="fr">Lumitrya, là où chaque objet trouve sa place.</span><span class="en">Lumitrya, where every item finds its place.</span></footer>
 <script>
+// Langue : ?lang=en ou fr, sinon le dernier choix, sinon la langue du navigateur.
+const LANG=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="fr"||q==="en"){try{localStorage.setItem("lumitrya-lang",q)}catch{}return q}
+try{const s=localStorage.getItem("lumitrya-lang");if(s==="fr"||s==="en")return s}catch{}return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"})();
+function applyLang(l){document.documentElement.classList.toggle("en",l==="en");document.documentElement.lang=l;
+document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.setLang===l)));
+document.querySelectorAll("[data-en-placeholder]").forEach(e=>{e.dataset.frPlaceholder??=e.placeholder;e.placeholder=l==="en"?e.dataset.enPlaceholder:e.dataset.frPlaceholder});
+document.querySelectorAll("option[data-en]").forEach(o=>{o.dataset.fr??=o.textContent;o.textContent=l==="en"?o.dataset.en:o.dataset.fr});
+document.querySelectorAll("[data-en-alt]").forEach(e=>{e.dataset.frAlt??=e.alt;e.alt=l==="en"?e.dataset.enAlt:e.dataset.frAlt});
+if(document.body.dataset.titleEn){document.body.dataset.titleFr??=document.title;document.title=l==="en"?document.body.dataset.titleEn:document.body.dataset.titleFr}
+window.LANG_NOW=l;document.dispatchEvent(new Event("langchange"))}
+document.querySelectorAll("[data-set-lang]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem("lumitrya-lang",b.dataset.setLang)}catch{}applyLang(b.dataset.setLang)}));
+applyLang(LANG);
+</script>
+<script>
+const T=(fr,en)=>window.LANG_NOW==="en"?en:fr;
 const RELAY="https://lumitrya-relais.reiva.workers.dev";
 const form=document.getElementById("signup-form"),msg=document.getElementById("signup-msg");
 document.getElementById("signup-age").addEventListener("change",e=>{document.getElementById("signup-young").hidden=e.target.value!=="Moins de 14 ans"});
@@ -115,18 +143,18 @@ form.addEventListener("submit",async e=>{
   const nom=document.getElementById("signup-name").value.trim(),age=document.getElementById("signup-age").value;
   const engagement=document.getElementById("signup-promise").checked;
   const reseaux={};document.querySelectorAll("[data-reseau]").forEach(f=>{const v=f.value.trim();if(v)reseaux[f.dataset.reseau]=v});
-  button.disabled=true;msg.className="";msg.textContent="Envoi…";
+  button.disabled=true;msg.className="";msg.textContent=T("Envoi…","Sending…");
   const say=(t,ok)=>{msg.className=ok?"ok":"err";msg.textContent=t;button.disabled=false};
   try{
-    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,nom,age,ordinateur,mot,engagement,reseaux})});
+    const r=await fetch(RELAY+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,nom,age,ordinateur,mot,engagement,reseaux,langue:window.LANG_NOW||"fr"})});
     const data=r.ok?await r.json():{};
-    if(data.statut==="code_renvoye")say("Tu es déjà testeur ! On vient de te renvoyer ton code : regarde tes courriels (et les indésirables).",true);
-    else if(data.statut==="en_attente")say("Ta demande est déjà reçue. On te répond par courriel bientôt !",true);
-    else if(r.ok)say("Demande reçue, merci ! Si elle est acceptée, ton code arrive par courriel (pense à regarder les indésirables).",true);
-    else if(r.status===400)say("Il manque quelque chose, ou le courriel n'a pas l'air bon. Vérifie le formulaire.");
-    else if(r.status===429)say("Trop d'envois aujourd'hui pour ce courriel. Réessaie demain, ou regarde le courriel déjà reçu.");
-    else say("Oups, l'envoi n'a pas marché. Réessaie dans un moment.");
-  }catch{say("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.")}
+    if(data.statut==="code_renvoye")say(T("Tu es déjà testeur ! On vient de te renvoyer ton code : regarde tes courriels (et les indésirables).","You're already a tester! We just resent your code: check your email (and your spam folder)."),true);
+    else if(data.statut==="en_attente")say(T("Ta demande est déjà reçue. On te répond par courriel bientôt !","We already have your request. We'll reply by email soon!"),true);
+    else if(r.ok)say(T("Demande reçue, merci ! Si elle est acceptée, ton code arrive par courriel (pense à regarder les indésirables).","Request received, thank you! If it's accepted, your code will arrive by email (remember to check your spam folder)."),true);
+    else if(r.status===400)say(T("Il manque quelque chose, ou le courriel n'a pas l'air bon. Vérifie le formulaire.","Something is missing, or the email doesn't look right. Please check the form."));
+    else if(r.status===429)say(T("Trop d'envois aujourd'hui pour ce courriel. Réessaie demain, ou regarde le courriel déjà reçu.","Too many requests today for this email. Try again tomorrow, or check the email you already received."));
+    else say(T("Oups, l'envoi n'a pas marché. Réessaie dans un moment.","Oops, sending didn't work. Please try again in a moment."));
+  }catch{say(T("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.","Can't reach the server. Check your connection and try again."))}
 });
 </script>
 </body>

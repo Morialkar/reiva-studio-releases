@@ -57,40 +57,71 @@ main{padding:28px 0 64px}
 .signup button:disabled{opacity:.6;cursor:wait}
 #signup-msg{min-height:1.5em;font-weight:600}
 #signup-msg.ok{color:var(--tq)}#signup-msg.err{color:#ffb3e1}
+.lang{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+.lang button{border:0;border-radius:12px;padding:8px 14px;font:600 17px Fredoka,system-ui,sans-serif;color:#fff;cursor:pointer;background:#3c1c78cc}
+.lang button[aria-pressed=true]{background:linear-gradient(90deg,#ff4fae,#2fb8c4)}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.top{position:relative}
+html.en .fr,html:not(.en) .en{display:none!important}
 footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px}
 </style>
 </head>
-<body>
-<header class="top"><img class="logo" src="logo.webp" width="1400" height="744" alt="Lumitrya : logo du jeu, une petite créature blanche couchée sur le titre"></header>
+<body data-title-en="Lumitrya: test versions">
+<header class="top"><div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr">Français</button><button type="button" data-set-lang="en">English</button></div><img class="logo" src="logo.webp" width="1400" height="744" alt="Lumitrya : logo du jeu, une petite créature blanche couchée sur le titre" data-en-alt="Lumitrya: game logo, a small white creature lying on the title"></header>
 <section class="hero"><div class="wrap">
-  <h1>Versions de test</h1>
-  <p>Un jeu par pièce. Joue-les dans l'ordre. Après chaque session, le jeu te demande un petit rapport : c'est là que tu nous racontes ce que tu as fait et les bogues trouvés.</p>
+  <h1><span class="fr">Versions de test</span><span class="en">Test versions</span></h1>
+  <p class="fr">Un jeu par pièce. Joue-les dans l'ordre. Après chaque session, le jeu te demande un petit rapport : c'est là que tu nous racontes ce que tu as fait et les bogues trouvés.</p>
+  <p class="en">One game per room. Play them in order. After each session, the game asks you for a short report: that's where you tell us what you did and the bugs you found.</p>
 </div></section>
 <main class="wrap">
-  <div class="note wip"><b>À savoir avant de jouer</b><p>Le jeu n'est pas encore terminé : on n'a pas encore toutes les ressources pour le finir. Mais à part le graphisme, presque tout est fait. C'est pourquoi c'est très important de nous signaler chaque bogue que tu trouves, même petit.</p></div>
-  <div class="note nda"><b>Confidentialité : le jeu est secret</b><p>Lumitrya n'est pas encore sorti. Ne partage pas le jeu, les fichiers ou ce lien, ne parle pas de son contenu et ne publie pas de captures ou de vidéos tant que Reiva Studio n'a pas sorti le jeu.</p></div>
+  <div class="note wip"><b><span class="fr">À savoir avant de jouer</span><span class="en">Good to know before playing</span></b><p class="fr">Le jeu n'est pas encore terminé : on n'a pas encore toutes les ressources pour le finir. Mais à part le graphisme, presque tout est fait. C'est pourquoi c'est très important de nous signaler chaque bogue que tu trouves, même petit.</p><p class="en">The game isn't finished yet: we don't have all the resources to complete it yet. But apart from the graphics, almost everything is done. That's why it's very important to tell us about every bug you find, even small ones.</p></div>
+  <div class="note nda"><b><span class="fr">Confidentialité : le jeu est secret</span><span class="en">Confidentiality: the game is secret</span></b><p class="fr">Lumitrya n'est pas encore sorti. Ne partage pas le jeu, les fichiers ou ce lien, ne parle pas de son contenu et ne publie pas de captures ou de vidéos tant que Reiva Studio n'a pas sorti le jeu.</p><p class="en">Lumitrya isn't released yet. Don't share the game, the files or this link, don't talk about its content, and don't post screenshots or videos until Reiva Studio releases the game.</p></div>
 
   <section class="signup" id="inscription">
-    <h2>Pas encore testeur ?</h2>
-    <p>Pour jouer, il faut un code testeur. <a href="testeur/">Fais ta demande ici</a> : si elle est acceptée, ton code arrive par courriel.</p>
+    <h2><span class="fr">Pas encore testeur ?</span><span class="en">Not a tester yet?</span></h2>
+    <p class="fr">Pour jouer, il faut un code testeur. <a href="testeur/">Fais ta demande ici</a> : si elle est acceptée, ton code arrive par courriel.</p>
+    <p class="en">To play, you need a tester code. <a href="testeur/">Apply here</a>: if your request is accepted, your code arrives by email.</p>
   </section>
 
   <div class="rooms" id="rooms"></div>
 
-  <div class="help">
+  <div class="help fr">
     <h2>Installer le jeu</h2>
     <p><b style="font-size:21px">Sur Windows</b></p>
     <ol><li>Télécharge le fichier Windows de la pièce.</li><li>Clic droit sur le fichier .zip, puis « Extraire tout ».</li><li>Ouvre le dossier et double-clique sur <b>Lumitrya.exe</b>.</li><li>Si Windows affiche « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires », puis « Exécuter quand même ».</li></ol>
     <p><b style="font-size:21px">Sur Mac</b></p>
     <ol><li>Télécharge le fichier Mac de la pièce et double-clique dessus pour l'ouvrir.</li><li>Glisse <b>Lumitrya</b> dans ton dossier Applications.</li><li>La première fois : clic droit (ou Contrôle + clic) sur Lumitrya, puis « Ouvrir », puis « Ouvrir » encore. Si le Mac refuse, va dans Réglages Système, Confidentialité et sécurité, et clique sur « Ouvrir quand même ».</li></ol>
   </div>
+  <div class="help en">
+    <h2>Install the game</h2>
+    <p><b style="font-size:21px">On Windows</b></p>
+    <ol><li>Download the room's Windows file.</li><li>Right-click the .zip file, then "Extract All".</li><li>Open the folder and double-click <b>Lumitrya.exe</b>.</li><li>If Windows shows "Windows protected your PC": click "More info", then "Run anyway".</li></ol>
+    <p><b style="font-size:21px">On Mac</b></p>
+    <ol><li>Download the room's Mac file and double-click it to open it.</li><li>Drag <b>Lumitrya</b> into your Applications folder.</li><li>The first time: right-click (or Control + click) Lumitrya, then "Open", then "Open" again. If the Mac refuses, go to System Settings, Privacy &amp; Security, and click "Open Anyway".</li></ol>
+  </div>
 
 </main>
-<footer><a href="../">Reiva Studio</a> · © 2026 Reiva Studio · Lumitrya, là où chaque objet trouve sa place.</footer>
+<footer><a href="../">Reiva Studio</a> · © 2026 Reiva Studio · <span class="fr">Lumitrya, là où chaque objet trouve sa place.</span><span class="en">Lumitrya, where every item finds its place.</span></footer>
+<script>
+// Langue : ?lang=en ou fr, sinon le dernier choix, sinon la langue du navigateur.
+const LANG=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="fr"||q==="en"){try{localStorage.setItem("lumitrya-lang",q)}catch{}return q}
+try{const s=localStorage.getItem("lumitrya-lang");if(s==="fr"||s==="en")return s}catch{}return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"})();
+function applyLang(l){document.documentElement.classList.toggle("en",l==="en");document.documentElement.lang=l;
+document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.setLang===l)));
+document.querySelectorAll("[data-en-placeholder]").forEach(e=>{e.dataset.frPlaceholder??=e.placeholder;e.placeholder=l==="en"?e.dataset.enPlaceholder:e.dataset.frPlaceholder});
+document.querySelectorAll("option[data-en]").forEach(o=>{o.dataset.fr??=o.textContent;o.textContent=l==="en"?o.dataset.en:o.dataset.fr});
+document.querySelectorAll("[data-en-alt]").forEach(e=>{e.dataset.frAlt??=e.alt;e.alt=l==="en"?e.dataset.enAlt:e.dataset.frAlt});
+if(document.body.dataset.titleEn){document.body.dataset.titleFr??=document.title;document.title=l==="en"?document.body.dataset.titleEn:document.body.dataset.titleFr}
+window.LANG_NOW=l;document.dispatchEvent(new Event("langchange"))}
+document.querySelectorAll("[data-set-lang]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem("lumitrya-lang",b.dataset.setLang)}catch{}applyLang(b.dataset.setLang)}));
+applyLang(LANG);
+</script>
 <script>
 const BASE="dl.html?f=";
-const ROOMS=[["labo","Le laboratoire","Le début de l'aventure : range le labo du maître avec Lumira."],["caverne","La caverne scintillante","Cristaux, gemmes et créatures des profondeurs."],["serre","La serre enchantée","Plantes magiques, insectes et œufs à remettre en place."]];
-document.getElementById("rooms").innerHTML=ROOMS.map(([k,n,d],i)=>`<article class="room"><h2><span class="n">${i+1}</span>${n}</h2><p>${d}</p><a class="btn" href="${BASE}${k}_windows">Windows</a><a class="btn mac" href="${BASE}${k}_mac">Mac</a></article>`).join("");
+const ROOMS={fr:[["labo","Le laboratoire","Le début de l'aventure : remets de l'ordre dans un labo de magie."],["caverne","La caverne scintillante","Cristaux, gemmes et créatures des profondeurs."],["serre","La serre enchantée","Plantes magiques, insectes et œufs à remettre en place."]],
+en:[["labo","The laboratory","Where the adventure begins: bring order to a magic lab."],["caverne","The sparkling cave","Crystals, gems and creatures from the depths."],["serre","The enchanted greenhouse","Magic plants, insects and eggs to put back in place."]]};
+function drawRooms(){const l=window.LANG_NOW==="en"?"en":"fr";document.getElementById("rooms").innerHTML=ROOMS[l].map(([k,n,d],i)=>`<article class="room"><h2><span class="n">${i+1}</span>${n}</h2><p>${d}</p><a class="btn" href="${BASE}${k}_windows&lang=${l}">Windows</a><a class="btn mac" href="${BASE}${k}_mac&lang=${l}">Mac</a></article>`).join("")}
+document.addEventListener("langchange",drawRooms);drawRooms();
 </script>
 </body>
 </html>
