@@ -21,4 +21,5 @@ else fetch("https://api.github.com/repos/Morialkar/reiva-studio-releases/release
   m.textContent=T("Le téléchargement commence…","Your download is starting…");location.replace(asset.browser_download_url);
 }).catch(()=>fail(T("Impossible de joindre GitHub pour l'instant. Réessaie dans un moment.","Can't reach GitHub right now. Please try again in a moment.")));
 }
-</script></body></html>
+</script><script>try{navigator.sendBeacon("https://lumitrya-relais.reiva.workers.dev/vu",JSON.stringify({e:"dl_"+(new URLSearchParams(location.search).get("f")||""),src:document.referrer?new URL(document.referrer).hostname:""}))}catch(e){}</script>
+</body></html>

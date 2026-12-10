@@ -157,5 +157,6 @@ form.addEventListener("submit",async e=>{
   }catch{say(T("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.","Can't reach the server. Check your connection and try again."))}
 });
 </script>
+<script>try{navigator.sendBeacon("https://lumitrya-relais.reiva.workers.dev/vu",JSON.stringify({e:"testeur",src:document.referrer?new URL(document.referrer).hostname:""}))}catch(e){}</script>
 </body>
 </html>

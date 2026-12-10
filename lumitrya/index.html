@@ -123,5 +123,6 @@ en:[["labo","The laboratory","Where the adventure begins: bring order to a magic
 function drawRooms(){const l=window.LANG_NOW==="en"?"en":"fr";document.getElementById("rooms").innerHTML=ROOMS[l].map(([k,n,d],i)=>`<article class="room"><h2><span class="n">${i+1}</span>${n}</h2><p>${d}</p><a class="btn" href="${BASE}${k}_windows&lang=${l}">Windows</a><a class="btn mac" href="${BASE}${k}_mac&lang=${l}">Mac</a></article>`).join("")}
 document.addEventListener("langchange",drawRooms);drawRooms();
 </script>
+<script>try{navigator.sendBeacon("https://lumitrya-relais.reiva.workers.dev/vu",JSON.stringify({e:"page",src:document.referrer?new URL(document.referrer).hostname:""}))}catch(e){}</script>
 </body>
 </html>
