@@ -30,33 +30,19 @@ main{padding:28px 0 64px}
 .room h2{font-size:26px;color:var(--lil)}
 .room .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff4fae,#c43ddc);margin-right:8px;font-size:22px}
 .room p{margin:0;color:var(--mute);font-size:18px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;text-decoration:none;font-weight:600;font-size:20px;color:#fff;background:linear-gradient(90deg,#ff4fae,#c43ddc)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:14px;text-decoration:none;font:600 20px Fredoka,system-ui,sans-serif;color:#fff;cursor:pointer;padding:0 22px;background:linear-gradient(90deg,#ff4fae,#c43ddc)}
 .btn.mac{background:linear-gradient(90deg,#8a4fe0,#2fb8c4)}
 .btn:focus-visible{outline:3px solid var(--tq);outline-offset:3px}
 .help{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:22px}
 .help h2{font-size:26px;color:var(--lil);margin-bottom:8px}
 .help ol{margin:.3em 0 .8em;padding-left:1.3em}
-.form{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:18px 20px}
-.form .btn{padding:0 22px}
 .signup{background:var(--card);border:2px solid var(--tq);border-radius:20px;padding:20px;margin-bottom:28px}
 .signup h2{font-size:26px;color:var(--tq);margin-bottom:6px}
-.signup p{margin:.3em 0;color:var(--mute);font-size:18px}
-.signup form{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.signup input,.signup select,.signup textarea{flex:1 1 260px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 16px}
-.signup .field{display:flex;flex-direction:column;gap:6px;flex:1 1 260px;color:var(--ink);font-weight:600;font-size:17px}
-.signup .field.small{flex:1 1 180px}.signup .field.wide{flex:1 1 100%}
-.signup .field input,.signup .field select,.signup .field textarea{flex:none;width:100%;box-sizing:border-box}
-.signup textarea{padding:12px 16px;resize:vertical}
-.signup .hint{flex:1 1 100%;color:#ffb3e1;font-weight:600}
-.signup .promise{flex:1 1 100%;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 18px}
-.signup .promise ul{margin:.4em 0 .6em 1.2em;color:var(--mute);font-size:17px}
-.signup .check{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
-.signup .check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--tq)}
-.signup input:focus-visible,.signup select:focus-visible,.signup textarea:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
-.signup button{border:0;cursor:pointer;padding:0 24px;font-family:inherit}
-.signup button:disabled{opacity:.6;cursor:wait}
-#signup-msg{min-height:1.5em;font-weight:600}
-#signup-msg.ok{color:var(--tq)}#signup-msg.err{color:#ffb3e1}
+.signup p{margin:.4em 0;color:var(--mute);font-size:18px}
+.signup .cta{display:inline-flex;margin-top:10px}
+.code-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 8px}
+.code-box{background:var(--bg);border:2px solid var(--tq);border-radius:14px;padding:10px 20px;font:600 32px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;color:#fff;user-select:all}
+.small-link{font-size:16px}
 .lang{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
 .lang button{border:0;border-radius:12px;padding:8px 14px;font:600 17px Fredoka,system-ui,sans-serif;color:#fff;cursor:pointer;background:#3c1c78cc}
 .lang button[aria-pressed=true]{background:linear-gradient(90deg,#ff4fae,#2fb8c4)}
@@ -78,9 +64,21 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
   <div class="note nda"><b><span class="fr">Confidentialité : le jeu est secret</span><span class="en">Confidentiality: the game is secret</span></b><p class="fr">Lumitrya n'est pas encore sorti. Ne partage pas le jeu, les fichiers ou ce lien, ne parle pas de son contenu et ne publie pas de captures ou de vidéos tant que Reiva Studio n'a pas sorti le jeu.</p><p class="en">Lumitrya isn't released yet. Don't share the game, the files or this link, don't talk about its content, and don't post screenshots or videos until Reiva Studio releases the game.</p></div>
 
   <section class="signup" id="inscription">
-    <h2><span class="fr">Pas encore testeur ?</span><span class="en">Not a tester yet?</span></h2>
-    <p class="fr">Pour jouer, il faut un code testeur. <a href="testeur/">Fais ta demande ici</a> : si elle est acceptée, ton code arrive par courriel.</p>
-    <p class="en">To play, you need a tester code. <a href="testeur/">Apply here</a>: if your request is accepted, your code arrives by email.</p>
+    <div id="no-code">
+      <h2><span class="fr">Pas encore de code testeur ?</span><span class="en">No tester code yet?</span></h2>
+      <p class="fr">Entre juste ton nom et ton courriel : ton code s’affiche tout de suite pour jouer.</p>
+      <p class="en">Just enter your name and email: your code appears right away so you can play.</p>
+      <a class="btn mac cta" href="testeur/"><span class="fr">Obtenir mon code</span><span class="en">Get my code</span></a>
+    </div>
+    <div id="has-code" hidden>
+      <h2><span class="fr">Ton code testeur</span><span class="en">Your tester code</span></h2>
+      <div class="code-row">
+        <span class="code-box" id="tester-code"></span>
+        <button class="btn" type="button" id="copy-code"><span class="fr">Copier</span><span class="en">Copy</span></button>
+      </div>
+      <p id="code-note"></p>
+      <p class="small-link"><a href="testeur/"><span class="fr">Utiliser un autre courriel</span><span class="en">Use a different email</span></a></p>
+    </div>
   </section>
 
   <div class="rooms" id="rooms"></div>
@@ -103,7 +101,6 @@ footer{color:var(--mute);font-size:16px;text-align:center;padding:24px 16px 40px
 </main>
 <footer><a href="../">Reiva Studio</a> · © 2026 Reiva Studio · <span class="fr">Lumitrya, là où chaque objet trouve sa place.</span><span class="en">Lumitrya, where every item finds its place.</span></footer>
 <script>
-// Langue : ?lang=en ou fr, sinon le dernier choix, sinon la langue du navigateur.
 const LANG=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="fr"||q==="en"){try{localStorage.setItem("lumitrya-lang",q)}catch{}return q}
 try{const s=localStorage.getItem("lumitrya-lang");if(s==="fr"||s==="en")return s}catch{}return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"})();
 function applyLang(l){document.documentElement.classList.toggle("en",l==="en");document.documentElement.lang=l;
@@ -115,6 +112,34 @@ if(document.body.dataset.titleEn){document.body.dataset.titleFr??=document.title
 window.LANG_NOW=l;document.dispatchEvent(new Event("langchange"))}
 document.querySelectorAll("[data-set-lang]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem("lumitrya-lang",b.dataset.setLang)}catch{}applyLang(b.dataset.setLang)}));
 applyLang(LANG);
+</script>
+<script>
+const CODE_RE=/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/;
+const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
+const hashCode=(hashParams.get("code")||"").toUpperCase();
+const mailFailed=hashParams.get("mail")==="0";
+let savedCode="";
+if(CODE_RE.test(hashCode)){savedCode=hashCode;try{localStorage.setItem("lumitrya-code",hashCode)}catch{}}
+else{try{const c=(localStorage.getItem("lumitrya-code")||"").toUpperCase();if(CODE_RE.test(c))savedCode=c}catch{}}
+function drawCode(){
+  const noCode=document.getElementById("no-code"),hasCode=document.getElementById("has-code");
+  if(!savedCode){noCode.hidden=false;hasCode.hidden=true;return}
+  noCode.hidden=true;hasCode.hidden=false;
+  document.getElementById("tester-code").textContent=savedCode;
+  const en=window.LANG_NOW==="en";
+  document.getElementById("code-note").textContent=mailFailed
+    ?(en?"Save this code: the game will ask for it the first time you launch it. (The email copy couldn't be sent.)":"Note bien ce code : le jeu te le demandera au premier lancement. (La copie par courriel n’est pas partie.)")
+    :(en?"The game will ask for it the first time you launch it. We also emailed you a copy.":"Le jeu te le demandera au premier lancement. On te l’a aussi envoyé par courriel.");
+  document.getElementById("copy-code").textContent=en?"Copy":"Copier";
+}
+document.getElementById("copy-code").addEventListener("click",async()=>{
+  const btn=document.getElementById("copy-code");
+  const en=window.LANG_NOW==="en";
+  try{await navigator.clipboard.writeText(savedCode);btn.textContent=en?"Copied!":"Copié !"}
+  catch{btn.textContent=en?"Select code":"Sélectionne le code"}
+  setTimeout(()=>{btn.textContent=en?"Copy":"Copier"},2000);
+});
+document.addEventListener("langchange",drawCode);drawCode();
 </script>
 <script>
 const BASE="dl.html?f=";
